@@ -135,6 +135,9 @@
     <ClInclude Include="Block.h" />
     <ClInclude Include="BlockChain.h" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\CppWeely\.clang-tidy" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

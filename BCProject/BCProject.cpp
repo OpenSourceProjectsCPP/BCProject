@@ -12,8 +12,8 @@
 #include "BlockChain.h"
 
 static std::string calculateHash(const Block& block) {
-  std::stringstream ss;
-  ss << block.index << block.timestamp << block.data << block.previousHash
+  std::stringstream sstr;
+  sstr << block.index << block.timestamp << block.data << block.previousHash
      << block.nonce;
 
   // unsigned char hash[SHA256_DIGEST_LENGTH];
@@ -25,7 +25,7 @@ static std::string calculateHash(const Block& block) {
   //}
 
   // return hashString.str();
-  return ss.str();
+  return sstr.str();
 }
 
 static void mineBlock(Block& block, int difficulty) {
@@ -36,19 +36,17 @@ static void mineBlock(Block& block, int difficulty) {
   }
 }
 
-int main() {
+int main() noexcept {
   std::cout << "Hello Block Chain!\n";
 
-  BlockChain* bc = new BlockChain();
+  auto blockchain = std::make_unique<BlockChain>();
 
-  bc->getLatestBlock().print();
+  blockchain->getLatestBlock().print();
 
-  Block b(1, "1", bc->getLatestBlock().hash);
-  mineBlock(b, 0);
+  Block blk(1, "1", blockchain->getLatestBlock().hash);
+  mineBlock(blk, 0);
 
-  bc->addBlock(b);
+  blockchain->addBlock(blk);
 
-  bc->getLatestBlock().print();
-
-  delete bc;
+  blockchain->getLatestBlock().print();
 }
